@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7ff;
+    color: #222;
+    transition: 0.3s;
+}
+
+body.dark {
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+#themeBtn {
+    background: #38bdf8;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+section {
+    padding: 80px 10%;
+}
+
+.home {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.home h1 {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.home h1 span {
+    color: #0284c7;
+}
+
+.home p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.profile {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#38bdf8,#6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 65px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 12px 25px;
+    margin-top: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #0369a1;
+}
+
+h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.about, .skills, .projects, .contact {
+    background: white;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+.dark .about,
+.dark .skills,
+.dark .projects,
+.dark .contact {
+    background: #1e293b;
+}
+
+.about p {
+    text-align: center;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: auto;
+}
+
+.skill {
+    margin-bottom: 22px;
+}
+
+.skill-name {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.bar {
+    height: 12px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#0284c7,#6366f1);
+    border-radius: 20px;
+    transition: width 1.5s;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: #f1f5f9;
+    padding: 25px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.dark .project-card {
+    background: #334155;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+}
+
+.project-card h3 {
+    color: #0284c7;
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    line-height: 1.6;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+footer {
+    text-align: center;
+    background: #111827;
+    color: white;
+    padding: 25px;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .home h1 {
+        font-size: 34px;
+    }
+
+    .profile {
+        width: 180px;
+        height: 180px;
+        font-size: 45px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MyPortfolio</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+</header>
+
+<section class="home" id="home">
+    <div>
+        <h1>Hello, I'm <span>Your Name</span></h1>
+        <p>I'm a Web Developer passionate about creating
+        beautiful and user-friendly websites.</p>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="profile">YN</div>
+</section>
+
+<section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+        Hello! My name is Your Name. I am interested in
+        web development and programming. I enjoy learning
+        new technologies and creating creative projects
+        using HTML, CSS and JavaScript.
+    </p>
+</section>
+
+<section class="skills" id="skills">
+    <h2>My Skills</h2>
+
+    <div class="skill">
+        <div class="skill-name">
+            <span>HTML</span><span>90%</span>
+        </div>
+        <div class="bar"><div class="progress" data-width="90%"></div></div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-name">
+            <span>CSS</span><span>80%</span>
+        </div>
+        <div class="bar"><div class="progress" data-width="80%"></div></div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-name">
+            <span>JavaScript</span><span>70%</span>
+        </div>
+        <div class="bar"><div class="progress" data-width="70%"></div></div>
+    </div>
+
+    <div class="skill">
+        <div class="skill-name">
+            <span>Python</span><span>60%</span>
+        </div>
+        <div class="bar"><div class="progress" data-width="60%"></div></div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project-container">
+        <div class="project-card">
+            <h3>Portfolio Website</h3>
+            <p>A personal website built using HTML, CSS and JavaScript.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>Calculator</h3>
+            <p>A simple calculator application using JavaScript.</p>
+        </div>
+
+        <div class="project-card">
+            <h3>To-Do List</h3>
+            <p>A task management application to organize daily activities.</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Me</h2>
+
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 Your Name | All Rights Reserved</p>
+</footer>
+
+<script>
+
+// Dark mode
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const btn = document.getElementById("themeBtn");
+
+    btn.textContent = document.body.classList.contains("dark")
+        ? "☀️"
+        : "🌙";
+}
+
+// Animate skill bars
+window.addEventListener("load", function() {
+    document.querySelectorAll(".progress").forEach(bar => {
+        bar.style.width = bar.dataset.width;
+    });
+});
+
+// Contact form
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+
+    alert("Thank you " + name + "! Your message has been received.");
+
+    this.reset();
+});
+
+</script>
+
+</body>
+</html>
